@@ -12,8 +12,8 @@ Esta etapa integra lo aprendido en el curso para aplicarlo a **proyectos con con
 
 | Archivo | Qué hace | Páginas |
 |---|---|---|
-| `01_matriz_de_confusion.py` | Calcula la matriz de confusión a partir de etiquetas reales (`y_true`) y predichas (`y_pred`) de 3 clases y la grafica con `ConfusionMatrixDisplay` para visualizar aciertos y errores por clase. | 82 |
-| `02_regresion_lineal_escalada.py` | Carga el dataset `load_breast_cancer`, lo divide en entrenamiento y prueba (`70/30`), estandariza las variables con `StandardScaler` y entrena un modelo `LinearRegression`. | 84 |
+| `4.1_matriz_de_confusion.py` | Calcula la matriz de confusión a partir de etiquetas reales (`y_true`) y predichas (`y_pred`) de 3 clases y la grafica con `ConfusionMatrixDisplay` para visualizar aciertos y errores por clase. | 82 |
+| `4.2_regresion_lineal_escalada.py` | Carga el dataset `load_breast_cancer`, lo divide en entrenamiento y prueba (`70/30`), estandariza las variables con `StandardScaler` y entrena un modelo `LinearRegression`. | 84 |
 
 ## Dependencias
 

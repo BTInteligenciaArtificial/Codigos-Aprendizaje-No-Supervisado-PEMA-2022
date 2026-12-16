@@ -27,7 +27,7 @@ pip install numpy pandas matplotlib scipy scikit-learn skrebate
 ```
 
 - `numpy`, `pandas`, `matplotlib`, `scipy`, `scikit-learn`: utilizados en todas las etapas.
-- `skrebate`: requerido únicamente para `07_filtro_relief.py` en la Etapa 3.
+- `skrebate`: requerido únicamente para `3.7_filtro_relief.py` en la Etapa 3.
 
 ### Cómo ejecutar los códigos
 

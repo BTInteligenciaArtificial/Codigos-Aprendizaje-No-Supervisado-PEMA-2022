@@ -2,20 +2,18 @@
 
 Códigos correspondientes a la **Etapa 4** del manual *Aprendizaje No Supervisado* (UANL, EIAO, enero 2026), comprendida entre las **páginas 73 y 88** (los bloques de código se encuentran en las **páginas 82 y 84**).
 
-## Temas cubiertos en el manual
+## ¿De qué trata esta etapa?
 
-- **4.1 Conjuntos de datos en entornos reales** (págs. 74–78): uso de repositorios públicos (*Kaggle*, *UCI Machine Learning Repository*, *Google Dataset Search*) y buenas prácticas para crear datasets propios (diseño responsable, limpieza, *Dataset Nutrition Label*, estructura y trazabilidad).
-- **4.2 Aplicación de técnicas de aprendizaje no supervisado** (págs. 78–79): aplicación de reducción de la dimensionalidad y agrupamiento de datos en entornos reales y productivos.
-- **4.3 Reporte de resultados** (págs. 79–84): redacción objetiva, evaluación multi-métrica (clasificación, regresión y clustering), tablas comparativas y visualización mediante gráficos (matriz de confusión y curva ROC/AUC).
+Esta etapa integra lo aprendido en el curso para aplicarlo a **proyectos con conjuntos de datos reales**. Cubre dónde obtener datos públicos (como *Kaggle*, *UCI Machine Learning Repository* y *Google Dataset Search*) y cómo diseñar, limpiar y documentar conjuntos propios; cómo aplicar reducción de dimensionalidad y agrupamiento en entornos reales o productivos; y cómo **reportar resultados de manera objetiva** usando múltiples métricas, tablas comparativas y visualizaciones gráficas.
 
-## Índice de códigos
+## ¿Qué hace cada código?
 
-> **Nota:** En el manual, el segundo bloque de código aparece en la página 84 bajo el apartado *"Ejemplos:"* al final de la explicación de la curva ROC (pág. 83), mostrando la carga, partición, escalamiento y ajuste de `LinearRegression` sobre `load_breast_cancer`.
+> **Nota:** En el manual, el segundo bloque de código aparece en la página 84 bajo el apartado *"Ejemplos:"* al final de la explicación de la curva ROC (pág. 83), mostrando la preparación de datos escalados y el ajuste de un modelo de regresión lineal.
 
-| Archivo | Tema / Descripción | Sección del manual | Páginas |
-|---|---|---|---|
-| `01_matriz_de_confusion.py` | Cálculo y visualización gráfica de la matriz de confusión con `confusion_matrix` y `ConfusionMatrixDisplay` | 4.3 Reporte de Resultados — Gráficos | 82 |
-| `02_regresion_lineal_escalada.py` | Carga de `load_breast_cancer`, división entrenamiento/prueba (`70/30`), escalamiento con `StandardScaler` y ajuste con `LinearRegression` | 4.3 Reporte de Resultados — Gráficos (Ejemplos) | 84 |
+| Archivo | Qué hace | Páginas |
+|---|---|---|
+| `01_matriz_de_confusion.py` | Calcula la matriz de confusión a partir de etiquetas reales (`y_true`) y predichas (`y_pred`) de 3 clases y la grafica con `ConfusionMatrixDisplay` para visualizar aciertos y errores por clase. | 82 |
+| `02_regresion_lineal_escalada.py` | Carga el dataset `load_breast_cancer`, lo divide en entrenamiento y prueba (`70/30`), estandariza las variables con `StandardScaler` y entrena un modelo `LinearRegression`. | 84 |
 
 ## Dependencias
 

@@ -2,32 +2,27 @@
 
 Códigos correspondientes a la **Etapa 3** del manual *Aprendizaje No Supervisado* (UANL, EIAO, enero 2026), comprendida entre las **páginas 54 y 72** (los bloques de código se encuentran en las **páginas 59 a 69**).
 
-## Temas cubiertos en el manual
+## ¿De qué trata esta etapa?
 
-- **3.1 Fundamentos de reducción de la dimensionalidad** (págs. 55–59): alta dimensionalidad, maldición de la dimensionalidad, ruido, redundancia de variables y antecedentes (PCA de Pearson/Hotelling y LDA de Fisher).
-- **3.2 Selección de características (*Feature Selection*)** (págs. 59–65):
-  - **Métodos de Filtro:** evaluación independiente del modelo mediante varianza, correlación, pruebas estadísticas univariadas (ANOVA), información mutua y *ReliefF*.
-  - **Métodos de Envoltura (*Wrapper*):** evaluación de subconjuntos usando el desempeño de un modelo (*RFE*, *RFECV*, *SFS*, *SBS*, algoritmos genéticos y heurísticas).
-  - **Métodos Integrados / Híbridos:** combinación de filtro y envoltura para equilibrar eficiencia computacional y precisión.
-- **3.3 Aplicación de selección de características** (págs. 65–69): comparación práctica usando el conjunto **Breast Cancer Wisconsin** (`load_breast_cancer`, 569 muestras y 30 características numéricas continuas).
+Esta etapa explica por qué trabajar con demasiadas variables (*alta dimensionalidad* o *maldición de la dimensionalidad*) introduce ruido, redundancia y mayor riesgo de sobreajuste, y cómo resolverlo mediante **selección de características (*Feature Selection*)**. Todos los ejemplos prácticos trabajan con el conjunto **Breast Cancer Wisconsin** (569 muestras y 30 variables numéricas) aplicando tres enfoques: **métodos de filtro** (independientes del modelo), **métodos de envoltura** (guiados por el desempeño de un modelo) y un **método híbrido** que combina ambos.
 
-## Índice de códigos
+## ¿Qué hace cada código?
 
-> **Importante:** Ejecuta los scripts **en orden numérico**. Los archivos de filtro (`02`–`07`) usan `X` e `y` cargados en `01_cargar_breast_cancer.py`; `09` continúa las variables de `08`, y `11` imprime la comparación final de `10`.
+> **Importante:** Ejecuta los scripts **en orden numérico**. Los filtros (`02`–`07`) usan `X` e `y` de `01_cargar_breast_cancer.py`; `09` continúa las variables de `08`, y `11` imprime la tabla final de `10`.
 
-| Archivo | Tema / Descripción | Sección del manual | Páginas |
-|---|---|---|---|
-| `01_cargar_breast_cancer.py` | Carga del dataset `load_breast_cancer` en un `DataFrame` de `pandas` (`(569, 30)`) | 3.2 Métodos de Filtro | 59 |
-| `02_filtro_varianza.py` | Eliminación de características con baja varianza usando `VarianceThreshold(threshold=0.01)` | 3.2 Métodos de Filtro (1. Varianza) | 60 |
-| `03_filtro_correlacion_entre_caracteristicas.py` | Detección y eliminación de características redundantes con correlación absoluta > 0.9 | 3.2 Métodos de Filtro (2. Correlación entre características) | 60 |
-| `04_filtro_correlacion_con_objetivo.py` | Selección de las `top_k = 10` características con mayor correlación absoluta respecto a la variable objetivo | 3.2 Métodos de Filtro (3. Correlación con la variable objetivo) | 61 |
-| `05_filtro_anova_selectkbest.py` | Selección univariada de las `k = 10` mejores características mediante prueba ANOVA (`SelectKBest` + `f_classif`) | 3.2 Métodos de Filtro (4. Pruebas estadísticas univariadas) | 61–62 |
-| `06_filtro_informacion_mutua.py` | Selección de las `k = 10` características con mayor dependencia lineal y no lineal usando `mutual_info_classif` | 3.2 Métodos de Filtro (5. Información mutua) | 62 |
-| `07_filtro_relief.py` | Evaluación de relevancia comparando instancias cercanas de distintas clases con `skrebate.ReliefF` (`k = 10`) | 3.2 Métodos de Filtro (6. Relief y ReliefF) | 63 |
-| `08_envoltura_rfe.py` | Eliminación Recursiva de Características (`RFE`) con `DecisionTreeClassifier` para seleccionar 10 variables | 3.3 Aplicación (Método de envoltura) | 66 |
-| `09_envoltura_rfe_comparacion.py` | Comparación de exactitud (*accuracy*) de `DecisionTreeClassifier` usando todas las características vs. RFE | 3.3 Aplicación (Método de envoltura) | 66–67 |
-| `10_metodo_hibrido.py` | Flujo híbrido con `RandomForestClassifier`: original (30) → filtro ANOVA (10) → RFE (5) | 3.3 Aplicación (Método Híbrido) | 67–68 |
-| `11_comparacion_resultados.py` | Impresión del resumen comparativo de *accuracy* (30 vs. 10 vs. 5 características) | 3.3 Aplicación (Comparación de resultados) | 68–69 |
+| Archivo | Qué hace | Páginas |
+|---|---|---|
+| `01_cargar_breast_cancer.py` | Carga el dataset `load_breast_cancer` de `scikit-learn` en un `DataFrame` de `pandas` (`X` de `569 x 30` y `y` como objetivo). | 59 |
+| `02_filtro_varianza.py` | Elimina las características casi constantes cuya varianza es menor a `0.01` usando `VarianceThreshold`, reduciendo de 30 a 14 variables. | 60 |
+| `03_filtro_correlacion_entre_caracteristicas.py` | Calcula la matriz de correlación entre pares de variables y elimina una de cada par con correlación absoluta mayor a `0.9` para quitar redundancia (deja 20 variables). | 60 |
+| `04_filtro_correlacion_con_objetivo.py` | Mide la correlación de cada característica contra la variable objetivo `y` y conserva las 10 con mayor correlación absoluta. | 61 |
+| `05_filtro_anova_selectkbest.py` | Aplica la prueba estadística ANOVA (`f_classif`) mediante `SelectKBest` para seleccionar las 10 características más significativas respecto a la clase. | 61–62 |
+| `06_filtro_informacion_mutua.py` | Usa `SelectKBest` con `mutual_info_classif` para seleccionar las 10 variables con mayor dependencia (lineal y no lineal) frente al objetivo. | 62 |
+| `07_filtro_relief.py` | Evalúa qué características distinguen mejor instancias cercanas de clases distintas mediante `ReliefF` (`skrebate`) y selecciona las 10 principales. | 63 |
+| `08_envoltura_rfe.py` | Divide los datos en entrenamiento/prueba (`70/30`) y aplica Eliminación Recursiva de Características (`RFE`) con un árbol de decisión para elegir las 10 mejores variables. | 66 |
+| `09_envoltura_rfe_comparacion.py` | Entrena dos `DecisionTreeClassifier` —uno con las 30 características originales y otro con las 10 seleccionadas por RFE— y compara su exactitud (*accuracy*). | 66–67 |
+| `10_metodo_hibrido.py` | Implementa un flujo híbrido con `RandomForestClassifier`: evalúa el modelo original (30 variables), aplica filtro ANOVA (10 variables) y refina con RFE (5 variables), midiendo la *accuracy* en cada paso. | 67–68 |
+| `11_comparacion_resultados.py` | Imprime el resumen comparativo de *accuracy* obtenido en `10_metodo_hibrido.py` (30 vs. 10 vs. 5 características). | 68–69 |
 
 ## Dependencias
 

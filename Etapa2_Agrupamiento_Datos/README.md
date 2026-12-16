@@ -2,24 +2,22 @@
 
 Códigos correspondientes a la **Etapa 2** del manual *Aprendizaje No Supervisado* (UANL, EIAO, enero 2026), comprendida entre las **páginas 33 y 53** (los bloques de código se encuentran en las **páginas 39 a 48**).
 
-## Temas cubiertos en el manual
+## ¿De qué trata esta etapa?
 
-- **2.1 K-Means** (págs. 34–43): funcionamiento iterativo con centroides, preparación previa de datos (variables cuantitativas, valores faltantes, escalamiento y valores atípicos), implementación en Python y métricas de evaluación.
-- **2.2 Tipos de agrupamiento de datos** (págs. 44–49): exclusivo (*K-Means*), de traslape y probabilístico (*Gaussian Mixture Models — GMM*) y jerárquico (aglomerativo/divisivo con dendrograma).
-- **2.3 Variantes de K-Means** (págs. 49–50): *K-Means++*, *Mini-Batch K-Means*, *Kernel K-Means*, *Fuzzy C-Means*, *K-Medoids*, *Bisecting K-Means*, *Streaming K-Means*, *K-Modes* y *K-Prototypes*.
+Esta etapa introduce las técnicas de **agrupamiento (clustering)** para organizar datos sin etiquetas previas en grupos con características similares. Se aborda el funcionamiento paso a paso de **K-Means** (desde la preparación y el escalamiento de los datos hasta el cálculo de centroides), cómo evaluar la calidad y el número óptimo de grupos mediante métricas como la **inercia (Método del Codo)** y el **coeficiente de silueta**, y otros enfoques de agrupamiento como el **traslape/probabilístico (GMM)** y el **clustering jerárquico** mediante dendrogramas.
 
-## Índice de códigos
+## ¿Qué hace cada código?
 
-> **Importante:** Ejecuta los scripts **en orden numérico**. Por ejemplo, `02_kmeans_fit_predict.py` y `03_metodo_del_codo.py` utilizan `X`, `X_scaled` y `scaler` generados en `01_datos_blobs_escalado.py`.
+> **Importante:** Ejecuta los scripts **en orden numérico**, ya que varios reutilizan variables definidas en los archivos anteriores (por ejemplo `X`, `X_scaled` y `scaler` de `01_datos_blobs_escalado.py`).
 
-| Archivo | Tema / Descripción | Sección del manual | Páginas |
-|---|---|---|---|
-| `01_datos_blobs_escalado.py` | Generación de datos sintéticos (`make_blobs`), estandarización con `StandardScaler` y gráfica de dispersión inicial | 2.1 Implementación de K-Means | 39 |
-| `02_kmeans_fit_predict.py` | Entrenamiento de `KMeans(n_clusters=4)`, obtención de etiquetas (`fit_predict`) y visualización con centroides reescalados | 2.1 Implementación de K-Means | 40–41 |
-| `03_metodo_del_codo.py` | Cálculo de inercia (WCSS) para `k` de 2 a 9 y gráfica del Método del Codo para elegir el número óptimo de clusters | 2.1 Métricas y evaluación | 41–42 |
-| `04_metodo_de_silueta.py` | Cálculo del `silhouette_score` promedio y gráfica del coeficiente de silueta por cluster (`silhouette_samples`) para evaluar cohesión y separación | 2.1 Métricas y evaluación | 42–43 |
-| `05_gmm_traslape.py` | Clustering suave/probabilístico con `GaussianMixture` (`predict_proba`) sobre datos con traslape y visualización de probabilidades de pertenencia | 2.2 Tipos de agrupamiento: Traslape | 45–47 |
-| `06_clustering_jerarquico.py` | Agrupamiento jerárquico aglomerativo con método `ward` (`scipy.cluster.hierarchy.linkage`) y generación del dendrograma | 2.2 Tipos de agrupamiento: Jerárquico | 48 |
+| Archivo | Qué hace | Páginas |
+|---|---|---|
+| `01_datos_blobs_escalado.py` | Genera un conjunto de datos sintéticos en 4 grupos (`make_blobs`), los estandariza con `StandardScaler` para equilibrar sus escalas y grafica los puntos originales. | 39 |
+| `02_kmeans_fit_predict.py` | Aplica el algoritmo `KMeans` con 4 clusters sobre los datos escalados, asigna una etiqueta de grupo a cada punto y grafica los grupos junto con sus centroides reescalados. | 40–41 |
+| `03_metodo_del_codo.py` | Ejecuta `KMeans` variando `k` de 2 a 9, guarda la inercia (WCSS) de cada modelo y grafica la curva del codo para identificar visualmente el número óptimo de clusters. | 41–42 |
+| `04_metodo_de_silueta.py` | Calcula el `silhouette_score` promedio y el valor de silueta por muestra (`silhouette_samples`) para `k = 4`, dibujando el gráfico de silueta que muestra qué tan compactos y separados están los grupos. | 42–43 |
+| `05_gmm_traslape.py` | Modela 3 grupos con traslape usando un Modelo de Mezclas Gaussianas (`GaussianMixture`), calcula las probabilidades de pertenencia de cada punto (`predict_proba`) y grafica tanto la asignación máxima como el grado de pertenencia al Cluster 0. | 45–47 |
+| `06_clustering_jerarquico.py` | Genera 25 muestras escaladas, construye la matriz de enlaces jerárquicos con el método `ward` (`scipy.cluster.hierarchy.linkage`) y grafica el dendrograma para visualizar cómo se fusionan los grupos. | 48 |
 
 ## Dependencias
 
